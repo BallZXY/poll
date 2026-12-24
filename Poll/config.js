@@ -88,13 +88,13 @@ window.POLL_CONFIG = {
 window.POLL_UTILS = {
   _client: null,
   getSupabase() {
-    if (!this._client) {
-      this._client = window.supabase.createClient(
+    if (!window.POLL_UTILS._client) {
+      window.POLL_UTILS._client = window.supabase.createClient(
         window.POLL_CONFIG.SUPABASE_URL,
         window.POLL_CONFIG.SUPABASE_KEY
       );
     }
-    return this._client;
+    return window.POLL_UTILS._client;
   },
   normalizeName(name) {
     return String(name || '').trim().replace(/\s+/g, ' ');
@@ -105,9 +105,9 @@ window.POLL_UTILS = {
     return div.innerHTML;
   },
   async submitVote(topicId, rawName) {
-    const cleanName = this.normalizeName(rawName);
+    const cleanName = window.POLL_UTILS.normalizeName(rawName);
     if (!cleanName) throw new Error('ชื่อผู้ถูกโหวตห้ามว่าง');
-    const sb = this.getSupabase();
+    const sb = window.POLL_UTILS.getSupabase();
     const { error } = await sb
       .from('poll_votes')
       .insert([{ topic_id: topicId, candidate_name: cleanName }]);
@@ -115,7 +115,7 @@ window.POLL_UTILS = {
     return true;
   },
   async fetchAggregatedVotes() {
-    const sb = this.getSupabase();
+    const sb = window.POLL_UTILS.getSupabase();
     const allRows = [];
     const pageSize = 1000;
     let from = 0;
@@ -136,7 +136,7 @@ window.POLL_UTILS = {
     const votes = {};
     for (const row of allRows) {
       const tid = row.topic_id;
-      const cleanName = this.normalizeName(row.candidate_name);
+      const cleanName = window.POLL_UTILS.normalizeName(row.candidate_name);
       if (!tid || !cleanName) continue;
       if (!votes[tid]) votes[tid] = {};
       const existingKey = Object.keys(votes[tid]).find(
@@ -151,7 +151,7 @@ window.POLL_UTILS = {
     return votes;
   },
   async clearAllVotes() {
-    const sb = this.getSupabase();
+    const sb = window.POLL_UTILS.getSupabase();
     const { error } = await sb
       .from('poll_votes')
       .delete()
