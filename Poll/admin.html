@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>หน้าแอดมิน • สรุปผลโหวต & QR Code 2569</title>
-  <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -60,10 +59,25 @@
   <!-- Header -->
   <header class="bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <!-- Compact Logo -->
+      <!-- Compact TMS Logo -->
       <div class="flex items-center gap-2.5">
-        <img id="defaultLogoImg" src="logo.png" alt="TMS TMC TMG" class="h-11 object-contain" />
-        <img id="uploadedLogoImg" src="" alt="โลโก้บริษัท" class="hidden max-h-11 rounded-lg object-contain" />
+        <div id="svgLogoContainer" class="logo-card rounded-xl px-4 py-1.5 text-center border border-sky-100">
+          <svg viewBox="0 0 220 60" class="w-24 h-7 mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0b1d51"/>
+                <stop offset="100%" stop-color="#1e40af"/>
+              </linearGradient>
+              <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect width="3.5" height="6" fill="url(#navyGrad)"/>
+              </pattern>
+            </defs>
+            <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="52" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMS</text>
+          </svg>
+          <div class="h-[2px] bg-red-600 rounded-full my-0.5 w-4/5 mx-auto"></div>
+          <p class="text-[7.5px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY SYSTEM CO., LTD.</p>
+        </div>
+        <img id="uploadedLogoImg" src="" alt="โลโก้บริษัท" class="hidden max-h-12 rounded-lg object-contain" />
 
         <label class="inline-flex items-center gap-1 text-[11px] text-sky-700 hover:text-sky-900 bg-white px-2.5 py-1 rounded-lg border border-sky-200 cursor-pointer transition" title="อัปโหลดรูปโลโก้จริง">
           <i class="fa-solid fa-image"></i>
@@ -395,7 +409,7 @@
     });
 
     function showUploadedLogo(dataUrl) {
-      document.getElementById('defaultLogoImg').classList.add('hidden');
+      document.getElementById('svgLogoContainer').classList.add('hidden');
       const img = document.getElementById('uploadedLogoImg');
       img.src = dataUrl;
       img.classList.remove('hidden');
@@ -404,10 +418,10 @@
 
     document.getElementById('resetLogoBtn').addEventListener('click', function() {
       localStorage.removeItem(STORAGE_KEYS.LOGO);
-      document.getElementById('defaultLogoImg').classList.remove('hidden');
+      document.getElementById('svgLogoContainer').classList.remove('hidden');
       document.getElementById('uploadedLogoImg').classList.add('hidden');
       this.classList.add('hidden');
-      showToast('กลับไปใช้โลโก้เริ่มต้นแล้ว');
+      showToast('กลับไปใช้โลโก้ TMS เริ่มต้นแล้ว');
     });
 
     // Live sync via Supabase Realtime
