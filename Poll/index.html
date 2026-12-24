@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>การโหวตภายในบริษัท ไทย เมโทรโลยี ประจำปี 2569</title>
+  <title>โหวตประจำปี 2569 • ไทย เมโทรโลยี</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -15,40 +15,31 @@
     }
     .logo-card {
       background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      border-top: 5px solid #0b1d51;
-      box-shadow: 0 10px 25px -5px rgba(11, 29, 81, 0.08), 0 4px 10px -2px rgba(11, 29, 81, 0.04);
-      transition: all 0.25s ease;
+      border-top: 4px solid #0b1d51;
+      box-shadow: 0 8px 20px -5px rgba(11, 29, 81, 0.08);
     }
-    .logo-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 32px -6px rgba(11, 29, 81, 0.14);
+    .choice-card input:checked + .choice-box {
+      border-color: #0284c7;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.25);
     }
-    .tab-active {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    .choice-card input:checked + .choice-box .choice-check {
+      background-color: #0284c7;
+      border-color: #0284c7;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-    }
-    .tab-inactive {
-      background: #ffffff;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-    }
-    .tab-inactive:hover {
-      background: #f0f9ff;
     }
   </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 flex flex-col min-h-screen">
 
   <!-- Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-sky-100 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col items-center">
-      <!-- Executive Pyramid Logo Container -->
-      <div id="customLogoWrapper" class="w-full max-w-2xl bg-sky-50/70 rounded-2xl p-4 sm:p-5 border border-sky-100 mb-3 relative">
+  <header class="bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-4 flex flex-col items-center">
+      <!-- Compact Executive Logo -->
+      <div class="w-full max-w-md bg-sky-50/70 rounded-2xl p-3 border border-sky-100 mb-3">
         <div id="svgLogoContainer" class="flex flex-col items-center">
-          <!-- Top Logo: TMS -->
-          <div class="logo-card rounded-xl px-5 py-3 w-full max-w-[260px] text-center relative z-10 border border-sky-100">
-            <svg viewBox="0 0 220 60" class="w-40 h-10 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <div class="logo-card rounded-xl px-4 py-2 w-full max-w-[200px] text-center border border-sky-100">
+            <svg viewBox="0 0 220 60" class="w-28 h-7 mx-auto" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#0b1d51"/>
@@ -60,188 +51,116 @@
               </defs>
               <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="52" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMS</text>
             </svg>
-            <div class="h-[2.5px] bg-red-600 rounded-full my-1.5 w-4/5 mx-auto"></div>
-            <p class="text-[9.5px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY SYSTEM CO., LTD.</p>
+            <div class="h-[2px] bg-red-600 rounded-full my-1 w-4/5 mx-auto"></div>
+            <p class="text-[8px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY SYSTEM CO., LTD.</p>
           </div>
-
-          <!-- Connecting Lines -->
-          <div class="hidden sm:flex items-start justify-center w-full max-w-[380px] h-5 relative -my-0.5">
-            <div class="w-0.5 h-3 bg-sky-300 mx-auto"></div>
-            <div class="absolute top-3 left-1/4 right-1/4 h-0.5 bg-sky-300"></div>
-            <div class="absolute top-3 left-1/4 w-0.5 h-2.5 bg-sky-300"></div>
-            <div class="absolute top-3 right-1/4 w-0.5 h-2.5 bg-sky-300"></div>
-          </div>
-          <div class="sm:hidden h-3"></div>
-
-          <!-- Bottom Logos: TMC & TMG -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-[540px]">
-            <div class="logo-card rounded-xl px-4 py-2.5 text-center border border-sky-100">
-              <svg viewBox="0 0 220 60" class="w-36 h-9 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <div class="grid grid-cols-2 gap-2 w-full mt-2">
+            <div class="logo-card rounded-lg px-2 py-1.5 text-center border border-sky-100">
+              <svg viewBox="0 0 220 60" class="w-24 h-6 mx-auto" xmlns="http://www.w3.org/2000/svg">
                 <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMC</text>
               </svg>
-              <div class="h-[2.5px] bg-red-600 rounded-full my-1.5 w-4/5 mx-auto"></div>
-              <p class="text-[8.5px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY CALIBRATE CO., LTD.</p>
+              <div class="h-[2px] bg-red-600 rounded-full my-0.5 w-4/5 mx-auto"></div>
+              <p class="text-[7px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY CALIBRATE</p>
             </div>
-            <div class="logo-card rounded-xl px-4 py-2.5 text-center border border-sky-100">
-              <svg viewBox="0 0 220 60" class="w-36 h-9 mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <div class="logo-card rounded-lg px-2 py-1.5 text-center border border-sky-100">
+              <svg viewBox="0 0 220 60" class="w-24 h-6 mx-auto" xmlns="http://www.w3.org/2000/svg">
                 <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMG</text>
               </svg>
-              <div class="h-[2.5px] bg-red-600 rounded-full my-1.5 w-4/5 mx-auto"></div>
-              <p class="text-[8.5px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY GROUP CO., LTD.</p>
+              <div class="h-[2px] bg-red-600 rounded-full my-0.5 w-4/5 mx-auto"></div>
+              <p class="text-[7px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY GROUP</p>
             </div>
           </div>
         </div>
-
-        <!-- Real uploaded image placeholder -->
-        <img id="uploadedLogoImg" src="" alt="โลโก้บริษัท" class="hidden max-h-40 mx-auto rounded-xl object-contain" />
-
-        <!-- Upload button -->
-        <div class="mt-3 text-center">
-          <label class="inline-flex items-center gap-1.5 text-xs text-sky-700 hover:text-sky-900 bg-white px-3 py-1.5 rounded-full border border-sky-200 cursor-pointer transition shadow-sm">
-            <i class="fa-solid fa-image"></i>
-            <span>อัปโหลดรูปโลโก้จริง (1000037996.jpg)</span>
-            <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
-          </label>
-          <button id="resetLogoBtn" class="hidden ml-2 text-xs text-slate-500 hover:text-red-600 underline">ใช้โลโก้ดีไซน์</button>
-        </div>
+        <img id="uploadedLogoImg" src="" alt="โลโก้บริษัท" class="hidden max-h-28 mx-auto rounded-xl object-contain" />
       </div>
 
-      <!-- Main Title -->
       <div class="text-center">
-        <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-[#0b1d51] via-sky-700 to-sky-600 bg-clip-text text-transparent">
+        <h1 class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#0b1d51] via-sky-700 to-sky-600 bg-clip-text text-transparent">
           การโหวตภายในบริษัท ไทย เมโทรโลยี ประจำปี 2569
         </h1>
-        <p class="text-xs sm:text-sm text-sky-700/80 mt-1 flex items-center justify-center gap-1.5">
+        <p class="text-xs text-sky-700/80 mt-1 flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-user-secret"></i>
-          โหวตแบบไม่ระบุตัวตน (Anonymous Voting) ไม่มีการเก็บชื่อผู้โหวต
+          โหวตแบบไม่ระบุตัวตน (Anonymous Voting)
         </p>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 py-6">
-    <!-- Navigation Tabs -->
-    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
-      <button onclick="switchTab('vote')" id="tab-vote" class="tab-active px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition">
-        <i class="fa-solid fa-check-to-slot"></i> ร่วมโหวต
-      </button>
-      <button onclick="switchTab('results')" id="tab-results" class="tab-inactive px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition">
-        <i class="fa-solid fa-ranking-star"></i> สรุปผลคะแนน
-      </button>
-      <button onclick="switchTab('manage')" id="tab-manage" class="tab-inactive px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition">
-        <i class="fa-solid fa-sliders"></i> จัดการหัวข้อ
-      </button>
+  <!-- Main Content: Voter Only -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 py-6">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm whitespace-nowrap">
+      <i class="fa-solid fa-circle-exclamation text-amber-400"></i>
+      <span id="toastMsg">แจ้งเตือน</span>
     </div>
 
-    <!-- Alert Toast -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-sky-800 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm transition-all">
-      <i class="fa-solid fa-circle-check text-sky-300"></i>
-      <span id="toastMsg">บันทึกสำเร็จ</span>
-    </div>
-
-    <!-- TAB 1: VOTE -->
-    <section id="section-vote" class="space-y-4">
-      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-sky-100">
-        <div class="flex items-center justify-between mb-5 pb-3 border-b border-sky-50">
-          <h2 class="text-lg font-semibold text-[#0b1d51]">
-            <i class="fa-solid fa-pen-nib text-sky-500 mr-2"></i>พิมพ์ชื่อเพื่อนร่วมงานที่คุณต้องการโหวต
-          </h2>
-          <span class="text-xs bg-sky-100 text-sky-700 px-3 py-1 rounded-full font-medium">ไม่ต้องใส่ชื่อผู้โหวต</span>
+    <!-- Single Topic Vote Card (when ?topic=... is provided) -->
+    <section id="singleVoteSection" class="hidden">
+      <form id="singleVoteForm" class="bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-sky-100 space-y-5">
+        <div class="border-b border-sky-50 pb-4">
+          <span id="topicGroupBadge" class="inline-block text-[11px] font-semibold bg-sky-100 text-sky-700 px-3 py-1 rounded-full mb-2"></span>
+          <h2 id="topicTitle" class="text-xl sm:text-2xl font-bold text-[#0b1d51] flex items-center gap-2.5"></h2>
+          <p id="topicSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
         </div>
 
-        <form id="voteForm" class="space-y-5">
-          <div id="voteQuestionsList" class="space-y-4"></div>
+        <div id="topicInputArea"></div>
 
-          <div class="pt-4 border-t border-sky-50 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p class="text-xs text-slate-500">* สามารถเว้นว่างบางข้อได้ หากไม่ต้องการโหวตหัวข้อนั้น</p>
-            <button type="submit" class="w-full sm:w-auto bg-gradient-to-r from-[#0b1d51] to-sky-600 hover:from-sky-800 hover:to-sky-700 text-white font-semibold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-paper-plane"></i> ส่งคะแนนโหวต
-            </button>
-          </div>
-        </form>
-      </div>
+        <button type="submit" id="submitVoteBtn" class="w-full bg-gradient-to-r from-[#0b1d51] to-sky-600 hover:from-sky-800 hover:to-sky-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
+          <i class="fa-solid fa-paper-plane"></i> ส่งคะแนนโหวต
+        </button>
+      </form>
     </section>
 
-    <!-- TAB 2: RESULTS -->
-    <section id="section-results" class="hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 shadow-sm border border-sky-100">
-        <div>
-          <h2 class="text-lg font-semibold text-[#0b1d51]">ผลคะแนนโหวตล่าสุด</h2>
-          <p class="text-xs text-slate-500">จัดอันดับจากคะแนนสูงสุด (รวมชื่อที่พิมพ์เว้นวรรคต่างกันให้อัตโนมัติ)</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="exportResultsCSV()" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3 py-2 rounded-lg font-medium flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-file-csv"></i> ดาวน์โหลด CSV
-          </button>
-          <button onclick="confirmResetVotes()" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-3 py-2 rounded-lg font-medium flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-trash-can"></i> ล้างคะแนนทั้งหมด
-          </button>
-        </div>
+    <!-- All Topics Overview (when opened without ?topic=...) -->
+    <section id="allTopicsSection" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 text-center">
+        <h2 class="text-base sm:text-lg font-semibold text-[#0b1d51]">เลือกหัวข้อที่ต้องการร่วมโหวต</h2>
+        <p class="text-xs text-slate-500 mt-1">กรุณาเลือกหัวข้อด้านล่าง หรือสแกน QR Code ประจำหัวข้อเพื่อเข้าหน้าโหวต</p>
       </div>
-
-      <div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="topicPickerList" class="space-y-3"></div>
     </section>
 
-    <!-- TAB 3: MANAGE TOPICS -->
-    <section id="section-manage" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-sky-100">
-        <h2 class="text-lg font-semibold text-[#0b1d51] mb-4">
-          <i class="fa-solid fa-plus-circle text-sky-500 mr-2"></i>เพิ่มหัวข้อโหวตใหม่
-        </h2>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input type="text" id="newTopicInput" placeholder="เช่น ใครใจดีที่สุด, ใครมาเช้าที่สุด..." class="flex-1 px-4 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm" />
-          <button onclick="addTopic()" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-6 py-2.5 rounded-xl transition text-sm whitespace-nowrap">
-            + เพิ่มหัวข้อ
-          </button>
+    <!-- Thank You Screen -->
+    <section id="thankYouSection" class="hidden">
+      <div class="bg-white rounded-2xl p-8 shadow-md border border-sky-100 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-circle-check"></i>
         </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-sky-100">
-        <h3 class="text-base font-semibold text-[#0b1d51] mb-4">รายการหัวข้อทั้งหมด</h3>
-        <div id="manageTopicsList" class="space-y-3"></div>
+        <h2 class="text-xl font-bold text-[#0b1d51]">บันทึกคะแนนโหวตเรียบร้อยแล้ว!</h2>
+        <p id="thankYouDetail" class="text-sm text-slate-600"></p>
+        <div class="pt-3 flex flex-col sm:flex-row gap-2.5 justify-center">
+          <button onclick="resetToVote()" class="px-5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-medium text-sm border border-sky-200 transition">
+            <i class="fa-solid fa-rotate-left mr-1.5"></i> โหวตหัวข้อนี้อีกครั้ง
+          </button>
+          <a href="index.html" id="backToAllBtn" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition">
+            ดูหัวข้อโหวตทั้งหมด
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="text-center py-6 text-xs text-slate-400">
-    กลุ่มบริษัท ไทย เมโทรโลยี (TMS / TMC / TMG) © 2569 • ระบบโหวตภายในแบบไม่ระบุตัวตน
+  <footer class="text-center py-5 text-xs text-slate-400">
+    กลุ่มบริษัท ไทย เมโทรโลยี (TMS / TMC / TMG) © 2569
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script>
-    const STORAGE_KEYS = {
-      TOPICS: 'tms_voting_topics_2569',
-      VOTES: 'tms_voting_data_2569',
-      LOGO: 'tms_voting_logo_2569'
-    };
+    const { TOPICS, STORAGE_KEYS } = window.POLL_CONFIG;
+    const { escapeHtml, normalizeName, submitVote } = window.POLL_UTILS;
 
-    const DEFAULT_TOPICS = [
-      { id: 'q1', title: 'ใครหล่อสุด' },
-      { id: 'q2', title: 'ใครสวยสุด' },
-      { id: 'q3', title: 'ใครเเต่งกายเรียบร้อยสุด' },
-      { id: 'q4', title: 'ใครปากหมาสุด' },
-      { id: 'q5', title: 'ใครทำงานเรียบร้อยที่สุด' }
-    ];
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get('topic');
+    const currentTopic = TOPICS.find(t => t.id === topicId);
 
-    let topics = [];
-    let votes = {};
-
-    function loadData() {
-      const savedTopics = localStorage.getItem(STORAGE_KEYS.TOPICS);
-      topics = savedTopics ? JSON.parse(savedTopics) : [...DEFAULT_TOPICS];
-
-      const savedVotes = localStorage.getItem(STORAGE_KEYS.VOTES);
-      votes = savedVotes ? JSON.parse(savedVotes) : {};
-
-      const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
-      if (savedLogo) {
-        showUploadedLogo(savedLogo);
-      }
-    }
-
-    function saveData() {
-      localStorage.setItem(STORAGE_KEYS.TOPICS, JSON.stringify(topics));
-      localStorage.setItem(STORAGE_KEYS.VOTES, JSON.stringify(votes));
+    // Load custom logo if set by admin
+    const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
+    if (savedLogo) {
+      document.getElementById('svgLogoContainer').classList.add('hidden');
+      const img = document.getElementById('uploadedLogoImg');
+      img.src = savedLogo;
+      img.classList.remove('hidden');
     }
 
     function showToast(msg) {
@@ -251,229 +170,125 @@
       setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
-    function switchTab(tab) {
-      ['vote', 'results', 'manage'].forEach(t => {
-        document.getElementById('section-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('tab-' + t);
-        if (t === tab) {
-          btn.className = 'tab-active px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition';
-        } else {
-          btn.className = 'tab-inactive px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition';
-        }
-      });
-      if (tab === 'results') renderResults();
-      if (tab === 'manage') renderManageTopics();
-      if (tab === 'vote') renderVoteForm();
-    }
+    function renderSingleTopic(topic) {
+      document.getElementById('singleVoteSection').classList.remove('hidden');
+      document.getElementById('allTopicsSection').classList.add('hidden');
+      document.getElementById('thankYouSection').classList.add('hidden');
 
-    function normalizeName(name) {
-      return name.trim().replace(/\s+/g, ' ');
-    }
+      document.getElementById('topicGroupBadge').textContent = topic.group;
+      document.getElementById('topicTitle').innerHTML = `<i class="fa-solid ${topic.icon} text-sky-600"></i> <span>${escapeHtml(topic.title)}</span>`;
+      document.getElementById('topicSubtitle').textContent = topic.subtitle;
 
-    function renderVoteForm() {
-      const container = document.getElementById('voteQuestionsList');
-      if (topics.length === 0) {
-        container.innerHTML = '<p class="text-center text-slate-400 py-8">ยังไม่มีหัวข้อโหวต กรุณาไปที่แท็บ "จัดการหัวข้อ" เพื่อเพิ่มหัวข้อครับ</p>';
-        return;
-      }
-      container.innerHTML = topics.map((topic, index) => `
-        <div class="bg-sky-50/50 rounded-xl p-4 border border-sky-100 hover:border-sky-300 transition">
-          <label class="block text-sm sm:text-base font-semibold text-[#0b1d51] mb-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-600 text-white text-xs mr-2">${index + 1}</span>
-            ${escapeHtml(topic.title)}
-          </label>
-          <input type="text" name="${topic.id}" placeholder="พิมพ์ชื่อคนที่คุณต้องการโหวต..." class="w-full px-4 py-2.5 rounded-xl border border-sky-200 bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm" />
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('voteForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      let hasVoted = false;
-      topics.forEach(topic => {
-        const input = this.elements[topic.id];
-        if (input && input.value.trim() !== '') {
-          const cleanName = normalizeName(input.value);
-          if (!votes[topic.id]) votes[topic.id] = {};
-          // Case-insensitive match
-          const existingKey = Object.keys(votes[topic.id]).find(k => k.toLowerCase() === cleanName.toLowerCase());
-          if (existingKey) {
-            votes[topic.id][existingKey] += 1;
-          } else {
-            votes[topic.id][cleanName] = 1;
-          }
-          hasVoted = true;
-        }
-      });
-
-      if (!hasVoted) {
-        showToast('กรุณาพิมพ์ชื่ออย่างน้อย 1 หัวข้อก่อนส่งโหวตครับ');
-        return;
-      }
-
-      saveData();
-      this.reset();
-      showToast('ส่งคะแนนโหวตเรียบร้อยแล้ว! ขอบคุณที่ร่วมสนุกครับ');
-    });
-
-    function renderResults() {
-      const container = document.getElementById('resultsContainer');
-      if (topics.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8">ยังไม่มีหัวข้อโหวต</p>';
-        return;
-      }
-      container.innerHTML = topics.map((topic, index) => {
-        const topicVotes = votes[topic.id] || {};
-        const entries = Object.entries(topicVotes).sort((a, b) => b[1] - a[1]);
-        const total = entries.reduce((sum, item) => sum + item[1], 0);
-        const maxVotes = entries.length > 0 ? entries[0][1] : 0;
-
-        let listHtml = '';
-        if (entries.length === 0) {
-          listHtml = '<p class="text-xs text-slate-400 py-4 text-center">ยังไม่มีคะแนนโหวตในหัวข้อนี้</p>';
-        } else {
-          listHtml = entries.map(([name, count], i) => {
-            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-            const isTop = count === maxVotes;
-            return `
-              <div class="mb-2.5 last:mb-0">
-                <div class="flex items-center justify-between text-sm mb-1">
-                  <span class="font-medium flex items-center gap-1.5 ${isTop ? 'text-[#0b1d51]' : 'text-slate-700'}">
-                    ${isTop ? '<i class="fa-solid fa-crown text-amber-500"></i>' : `<span class="text-xs text-slate-400 w-4 text-center">${i+1}</span>`}
-                    ${escapeHtml(name)}
+      const area = document.getElementById('topicInputArea');
+      if (topic.type === 'choice') {
+        area.innerHTML = `
+          <div class="space-y-2.5">
+            ${topic.options.map((name, idx) => `
+              <label class="choice-card block cursor-pointer">
+                <input type="radio" name="choiceOption" value="${escapeHtml(name)}" class="sr-only" />
+                <div class="choice-box flex items-center justify-between px-4 py-3.5 rounded-xl border-2 border-sky-100 bg-white hover:border-sky-300 transition">
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <span class="font-medium text-slate-800 text-base">${escapeHtml(name)}</span>
+                  </div>
+                  <span class="choice-check w-6 h-6 rounded-full border-2 border-sky-200 flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-check"></i>
                   </span>
-                  <span class="text-xs font-semibold ${isTop ? 'text-sky-700' : 'text-slate-500'}">${count} โหวต (${pct}%)</span>
                 </div>
-                <div class="w-full bg-sky-100 rounded-full h-2 overflow-hidden">
-                  <div class="h-full rounded-full ${isTop ? 'bg-gradient-to-r from-[#0b1d51] to-sky-500' : 'bg-sky-400'}" style="width: ${pct}%"></div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        return `
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
-            <div class="flex items-start justify-between mb-3 pb-2 border-b border-sky-50">
-              <h3 class="font-semibold text-[#0b1d51] text-sm sm:text-base">
-                <span class="text-sky-600 mr-1">${index + 1}.</span> ${escapeHtml(topic.title)}
-              </h3>
-              <span class="text-xs bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-full font-medium shrink-0">รวม ${total}</span>
-            </div>
-            ${listHtml}
+              </label>
+            `).join('')}
           </div>
         `;
-      }).join('');
-    }
-
-    function renderManageTopics() {
-      const container = document.getElementById('manageTopicsList');
-      container.innerHTML = topics.map((topic, index) => `
-        <div class="flex items-center gap-2 bg-sky-50/50 p-3 rounded-xl border border-sky-100">
-          <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center shrink-0">${index + 1}</span>
-          <input type="text" value="${escapeHtml(topic.title)}" onchange="editTopic('${topic.id}', this.value)" class="flex-1 bg-white px-3 py-1.5 rounded-lg border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
-          <button onclick="deleteTopic('${topic.id}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="ลบหัวข้อ">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function addTopic() {
-      const input = document.getElementById('newTopicInput');
-      const title = input.value.trim();
-      if (!title) return;
-      const newId = 'q_' + Date.now();
-      topics.push({ id: newId, title });
-      input.value = '';
-      saveData();
-      renderManageTopics();
-      showToast('เพิ่มหัวข้อโหวตใหม่เรียบร้อยแล้ว');
-    }
-
-    function editTopic(id, newTitle) {
-      const topic = topics.find(t => t.id === id);
-      if (topic && newTitle.trim()) {
-        topic.title = newTitle.trim();
-        saveData();
-        showToast('แก้ไขชื่อหัวข้อเรียบร้อยแล้ว');
+      } else {
+        area.innerHTML = `
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">พิมพ์ชื่อคนที่คุณต้องการโหวต</label>
+            <input
+              type="text"
+              id="textVoteInput"
+              autocomplete="off"
+              placeholder="พิมพ์ชื่อเล่น หรือ ชื่อ-นามสกุล..."
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-sky-200 bg-sky-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 text-base"
+            />
+          </div>
+        `;
       }
     }
 
-    function deleteTopic(id) {
-      if (!confirm('ต้องการลบหัวข้อนี้และคะแนนโหวตในหัวข้อนี้ใช่หรือไม่?')) return;
-      topics = topics.filter(t => t.id !== id);
-      delete votes[id];
-      saveData();
-      renderManageTopics();
-      showToast('ลบหัวข้อเรียบร้อยแล้ว');
+    function renderTopicPicker() {
+      document.getElementById('allTopicsSection').classList.remove('hidden');
+      const list = document.getElementById('topicPickerList');
+      list.innerHTML = TOPICS.map((t, i) => `
+        <a href="?topic=${encodeURIComponent(t.id)}" class="flex items-center justify-between bg-white hover:bg-sky-50/70 p-4 rounded-2xl border border-sky-100 shadow-sm transition group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid ${t.icon}"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-medium text-sky-600 block">${escapeHtml(t.group)}</span>
+              <h3 class="font-semibold text-[#0b1d51] text-sm sm:text-base">${i + 1}. ${escapeHtml(t.title)}</h3>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-sky-600 transition"></i>
+        </a>
+      `).join('');
     }
 
-    function confirmResetVotes() {
-      if (!confirm('ต้องการล้างคะแนนโหวตทั้งหมดใช่หรือไม่? (หัวข้อโหวตจะยังคงอยู่)')) return;
-      votes = {};
-      saveData();
-      renderResults();
-      showToast('ล้างคะแนนโหวตทั้งหมดเรียบร้อยแล้ว');
-    }
+    document.getElementById('singleVoteForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!currentTopic) return;
 
-    function exportResultsCSV() {
-      let csv = '\uFEFFหัวข้อ,อันดับ,ชื่อ,จำนวนโหวต\n';
-      topics.forEach(topic => {
-        const topicVotes = votes[topic.id] || {};
-        const entries = Object.entries(topicVotes).sort((a, b) => b[1] - a[1]);
-        entries.forEach(([name, count], idx) => {
-          csv += `"${topic.title.replace(/"/g, '""')}",${idx+1},"${name.replace(/"/g, '""')}",${count}\n`;
-        });
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ผลโหวต_ไทยเมโทรโลยี_2569.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+      let selectedName = '';
+      if (currentTopic.type === 'choice') {
+        const checked = this.querySelector('input[name="choiceOption"]:checked');
+        if (!checked) {
+          showToast('กรุณาติ๊กเลือกชื่อก่อนส่งโหวตครับ');
+          return;
+        }
+        selectedName = checked.value;
+      } else {
+        const input = document.getElementById('textVoteInput');
+        selectedName = normalizeName(input ? input.value : '');
+        if (!selectedName) {
+          showToast('กรุณาพิมพ์ชื่อก่อนส่งโหวตครับ');
+          return;
+        }
+      }
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+      const btn = document.getElementById('submitVoteBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่งคะแนน...';
 
-    // Logo Upload Handler
-    document.getElementById('logoFileInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const dataUrl = evt.target.result;
-        localStorage.setItem(STORAGE_KEYS.LOGO, dataUrl);
-        showUploadedLogo(dataUrl);
-        showToast('อัปเดตโลโก้บริษัทเรียบร้อยแล้ว');
-      };
-      reader.readAsDataURL(file);
+      try {
+        await submitVote(currentTopic.id, selectedName);
+        document.getElementById('singleVoteSection').classList.add('hidden');
+        document.getElementById('thankYouSection').classList.remove('hidden');
+        document.getElementById('thankYouDetail').textContent = `หัวข้อ "${currentTopic.title}" — ขอบคุณที่ร่วมโหวตครับ`;
+        document.getElementById('backToAllBtn').classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        showToast('ส่งคะแนนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
     });
 
-    function showUploadedLogo(dataUrl) {
-      document.getElementById('svgLogoContainer').classList.add('hidden');
-      const img = document.getElementById('uploadedLogoImg');
-      img.src = dataUrl;
-      img.classList.remove('hidden');
-      document.getElementById('resetLogoBtn').classList.remove('hidden');
+    function resetToVote() {
+      if (currentTopic) {
+        renderSingleTopic(currentTopic);
+      } else {
+        window.location.href = 'index.html';
+      }
     }
-
-    document.getElementById('resetLogoBtn').addEventListener('click', function() {
-      localStorage.removeItem(STORAGE_KEYS.LOGO);
-      document.getElementById('svgLogoContainer').classList.remove('hidden');
-      document.getElementById('uploadedLogoImg').classList.add('hidden');
-      this.classList.add('hidden');
-      showToast('กลับไปใช้โลโก้ดีไซน์เริ่มต้นแล้ว');
-    });
 
     // Init
-    loadData();
-    renderVoteForm();
+    if (currentTopic) {
+      renderSingleTopic(currentTopic);
+    } else {
+      renderTopicPicker();
+    }
   </script>
 </body>
 </html>
