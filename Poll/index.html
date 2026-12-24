@@ -118,16 +118,9 @@
         <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
           <i class="fa-solid fa-circle-check"></i>
         </div>
-        <h2 class="text-xl font-bold text-[#0b1d51]">บันทึกคะแนนโหวตเรียบร้อยแล้ว!</h2>
+        <h2 id="thankYouTitle" class="text-xl font-bold text-[#0b1d51]">บันทึกคะแนนโหวตเรียบร้อยแล้ว!</h2>
         <p id="thankYouDetail" class="text-sm text-slate-600"></p>
-        <div class="pt-3 flex flex-col sm:flex-row gap-2.5 justify-center">
-          <button onclick="resetToVote()" class="px-5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-medium text-sm border border-sky-200 transition">
-            <i class="fa-solid fa-rotate-left mr-1.5"></i> โหวตหัวข้อนี้อีกครั้ง
-          </button>
-          <a href="index.html" id="backToAllBtn" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition">
-            ดูหัวข้อโหวตทั้งหมด
-          </a>
-        </div>
+        <p class="text-xs text-slate-400 pt-2">คุณได้ร่วมโหวตหัวข้อนี้แล้ว สามารถปิดหน้านี้ได้เลยครับ</p>
       </div>
     </section>
   </main>
@@ -145,6 +138,35 @@
     const params = new URLSearchParams(window.location.search);
     const topicId = params.get('topic');
     const currentTopic = TOPICS.find(t => t.id === topicId);
+    const VOTED_TOPICS_KEY = 'tms_voted_topics_2569';
+
+    function getVotedTopics() {
+      try {
+        return JSON.parse(localStorage.getItem(VOTED_TOPICS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function hasVotedTopic(id) {
+      return Boolean(getVotedTopics()[id]);
+    }
+
+    function markTopicVoted(id) {
+      const voted = getVotedTopics();
+      voted[id] = true;
+      localStorage.setItem(VOTED_TOPICS_KEY, JSON.stringify(voted));
+    }
+
+    function showThankYou(topic, alreadyVoted = false) {
+      document.getElementById('singleVoteSection').classList.add('hidden');
+      document.getElementById('allTopicsSection').classList.add('hidden');
+      document.getElementById('thankYouSection').classList.remove('hidden');
+      document.getElementById('thankYouTitle').textContent = alreadyVoted
+        ? 'คุณได้ร่วมโหวตหัวข้อนี้ไปแล้ว'
+        : 'บันทึกคะแนนโหวตเรียบร้อยแล้ว!';
+      document.getElementById('thankYouDetail').textContent = `หัวข้อ "${topic.title}" — ขอบคุณที่ร่วมโหวตครับ`;
+    }
 
     // Load custom logo if set by admin
     const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
@@ -229,6 +251,10 @@
     document.getElementById('singleVoteForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       if (!currentTopic) return;
+      if (hasVotedTopic(currentTopic.id)) {
+        showThankYou(currentTopic, true);
+        return;
+      }
 
       let selectedName = '';
       if (currentTopic.type === 'choice') {
@@ -254,10 +280,8 @@
 
       try {
         await submitVote(currentTopic.id, selectedName);
-        document.getElementById('singleVoteSection').classList.add('hidden');
-        document.getElementById('thankYouSection').classList.remove('hidden');
-        document.getElementById('thankYouDetail').textContent = `หัวข้อ "${currentTopic.title}" — ขอบคุณที่ร่วมโหวตครับ`;
-        document.getElementById('backToAllBtn').classList.remove('hidden');
+        markTopicVoted(currentTopic.id);
+        showThankYou(currentTopic, false);
       } catch (err) {
         console.error(err);
         showToast('ส่งคะแนนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
@@ -267,17 +291,13 @@
       }
     });
 
-    function resetToVote() {
-      if (currentTopic) {
-        renderSingleTopic(currentTopic);
-      } else {
-        window.location.href = 'index.html';
-      }
-    }
-
     // Init
     if (currentTopic) {
-      renderSingleTopic(currentTopic);
+      if (hasVotedTopic(currentTopic.id)) {
+        showThankYou(currentTopic, true);
+      } else {
+        renderSingleTopic(currentTopic);
+      }
     } else {
       renderTopicPicker();
     }
