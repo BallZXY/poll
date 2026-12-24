@@ -33,13 +33,13 @@
 <body class="text-slate-800 flex flex-col min-h-screen">
 
   <!-- Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
-    <div class="max-w-2xl mx-auto px-4 py-4 flex flex-col items-center">
-      <!-- Compact Executive Logo -->
-      <div class="w-full max-w-md bg-sky-50/70 rounded-2xl p-3 border border-sky-100 mb-3">
-        <div id="svgLogoContainer" class="flex flex-col items-center">
-          <div class="logo-card rounded-xl px-4 py-2 w-full max-w-[200px] text-center border border-sky-100">
-            <svg viewBox="0 0 220 60" class="w-28 h-7 mx-auto" xmlns="http://www.w3.org/2000/svg">
+  <header class="bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-xl mx-auto px-4 py-3 flex flex-col items-center gap-2">
+      <!-- Compact Logo Row -->
+      <div class="flex items-center justify-center gap-2 bg-sky-50/70 rounded-xl px-3 py-1.5 border border-sky-100">
+        <div id="svgLogoContainer" class="flex items-center gap-1.5">
+          <div class="logo-card rounded-lg px-2 py-0.5 text-center border border-sky-100">
+            <svg viewBox="0 0 220 60" class="w-12 h-3.5 mx-auto" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#0b1d51"/>
@@ -51,34 +51,26 @@
               </defs>
               <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="52" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMS</text>
             </svg>
-            <div class="h-[2px] bg-red-600 rounded-full my-1 w-4/5 mx-auto"></div>
-            <p class="text-[8px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY SYSTEM CO., LTD.</p>
           </div>
-          <div class="grid grid-cols-2 gap-2 w-full mt-2">
-            <div class="logo-card rounded-lg px-2 py-1.5 text-center border border-sky-100">
-              <svg viewBox="0 0 220 60" class="w-24 h-6 mx-auto" xmlns="http://www.w3.org/2000/svg">
-                <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMC</text>
-              </svg>
-              <div class="h-[2px] bg-red-600 rounded-full my-0.5 w-4/5 mx-auto"></div>
-              <p class="text-[7px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY CALIBRATE</p>
-            </div>
-            <div class="logo-card rounded-lg px-2 py-1.5 text-center border border-sky-100">
-              <svg viewBox="0 0 220 60" class="w-24 h-6 mx-auto" xmlns="http://www.w3.org/2000/svg">
-                <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMG</text>
-              </svg>
-              <div class="h-[2px] bg-red-600 rounded-full my-0.5 w-4/5 mx-auto"></div>
-              <p class="text-[7px] font-bold tracking-wider text-red-700 uppercase">THAI METROLOGY GROUP</p>
-            </div>
+          <div class="logo-card rounded-lg px-2 py-0.5 text-center border border-sky-100">
+            <svg viewBox="0 0 220 60" class="w-12 h-3.5 mx-auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMC</text>
+            </svg>
+          </div>
+          <div class="logo-card rounded-lg px-2 py-0.5 text-center border border-sky-100">
+            <svg viewBox="0 0 220 60" class="w-12 h-3.5 mx-auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="110" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="url(#stripes)">TMG</text>
+            </svg>
           </div>
         </div>
-        <img id="uploadedLogoImg" src="" alt="โลโก้บริษัท" class="hidden max-h-28 mx-auto rounded-xl object-contain" />
+        <img id="uploadedLogoImg" src="" alt="โลโก้บริษัท" class="hidden max-h-10 rounded-lg object-contain" />
       </div>
 
       <div class="text-center">
-        <h1 class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#0b1d51] via-sky-700 to-sky-600 bg-clip-text text-transparent">
+        <h1 class="text-base sm:text-lg font-bold bg-gradient-to-r from-[#0b1d51] via-sky-700 to-sky-600 bg-clip-text text-transparent">
           การโหวตภายในบริษัท ไทย เมโทรโลยี ประจำปี 2569
         </h1>
-        <p class="text-xs text-sky-700/80 mt-1 flex items-center justify-center gap-1.5">
+        <p class="text-[11px] text-sky-700/80 flex items-center justify-center gap-1">
           <i class="fa-solid fa-user-secret"></i>
           โหวตแบบไม่ระบุตัวตน (Anonymous Voting)
         </p>
