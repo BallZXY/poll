@@ -82,6 +82,22 @@
       </form>
     </section>
 
+    <!-- All-In-One Vote Card (when ?mode=all) -->
+    <section id="allInOneVoteSection" class="hidden">
+      <form id="allInOneVoteForm" class="space-y-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+          <h2 class="text-lg sm:text-xl font-bold text-[#0b1d51] flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-sky-600"></i> แบบฟอร์มโหวตทุกหัวข้อ
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">ตอบได้เพียง 1 ครั้งเท่านั้น (สามารถเว้นว่างบางข้อได้หากไม่ต้องการโหวตข้อนั้น)</p>
+        </div>
+        <div id="allInOneQuestionsArea" class="space-y-4"></div>
+        <button type="submit" id="submitAllBtn" class="w-full bg-gradient-to-r from-[#0b1d51] to-sky-600 hover:from-sky-800 hover:to-sky-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
+          <i class="fa-solid fa-paper-plane"></i> ส่งคะแนนโหวตทั้งหมด
+        </button>
+      </form>
+    </section>
+
     <!-- All Topics Overview (when opened without ?topic=...) -->
     <section id="allTopicsSection" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 text-center">
@@ -112,13 +128,23 @@
   <script src="config.js"></script>
   <script>
     const { TOPICS, STORAGE_KEYS } = window.POLL_CONFIG;
-    const { escapeHtml, normalizeName, submitVote, fetchTopics } = window.POLL_UTILS;
+    const { escapeHtml, normalizeName, submitVote, submitVotesBatch, fetchTopics } = window.POLL_UTILS;
 
     const params = new URLSearchParams(window.location.search);
     const topicId = params.get('topic');
+    const viewMode = params.get('mode');
     let topics = [];
     let currentTopic = null;
     const VOTED_TOPICS_KEY = 'tms_voted_topics_2569';
+    const VOTED_ALL_KEY = 'tms_voted_all_2569';
+
+    function hasVotedAll() {
+      return localStorage.getItem(VOTED_ALL_KEY) === 'true';
+    }
+
+    function markVotedAll() {
+      localStorage.setItem(VOTED_ALL_KEY, 'true');
+    }
 
     function getVotedTopics() {
       try {
@@ -140,12 +166,64 @@
 
     function showThankYou(topic, alreadyVoted = false) {
       document.getElementById('singleVoteSection').classList.add('hidden');
+      document.getElementById('allInOneVoteSection').classList.add('hidden');
       document.getElementById('allTopicsSection').classList.add('hidden');
       document.getElementById('thankYouSection').classList.remove('hidden');
       document.getElementById('thankYouTitle').textContent = alreadyVoted
         ? 'คุณได้ร่วมโหวตหัวข้อนี้ไปแล้ว'
         : 'บันทึกคะแนนโหวตเรียบร้อยแล้ว!';
-      document.getElementById('thankYouDetail').textContent = `หัวข้อ "${topic.title}" — ขอบคุณที่ร่วมโหวตครับ`;
+      document.getElementById('thankYouDetail').textContent = topic
+        ? `หัวข้อ "${topic.title}" — ขอบคุณที่ร่วมโหวตครับ`
+        : 'ขอบคุณที่ร่วมโหวตครบทุกหัวข้อครับ';
+    }
+
+    function renderAllInOneForm(listItems) {
+      document.getElementById('allInOneVoteSection').classList.remove('hidden');
+      document.getElementById('singleVoteSection').classList.add('hidden');
+      document.getElementById('allTopicsSection').classList.add('hidden');
+      document.getElementById('thankYouSection').classList.add('hidden');
+
+      const area = document.getElementById('allInOneQuestionsArea');
+      area.innerHTML = listItems.map((topic, idx) => {
+        const inputHtml = topic.type === 'choice'
+          ? `<div class="space-y-2 mt-3">
+              ${topic.options.map((name, optIdx) => `
+                <label class="choice-card block cursor-pointer">
+                  <input type="radio" name="all_${escapeHtml(topic.id)}" value="${escapeHtml(name)}" class="sr-only" />
+                  <div class="choice-box flex items-center justify-between px-4 py-3 rounded-xl border-2 border-sky-100 bg-white hover:border-sky-300 transition">
+                    <div class="flex items-center gap-3">
+                      <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-700 text-xs font-bold flex items-center justify-center shrink-0">${optIdx + 1}</span>
+                      <span class="font-medium text-slate-800 text-sm sm:text-base">${escapeHtml(name)}</span>
+                    </div>
+                    <span class="choice-check w-5 h-5 rounded-full border-2 border-sky-200 flex items-center justify-center text-[10px] transition">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                  </div>
+                </label>
+              `).join('')}
+            </div>`
+          : `<div class="mt-3">
+              <input
+                type="text"
+                name="all_${escapeHtml(topic.id)}"
+                autocomplete="off"
+                placeholder="พิมพ์ชื่อคนที่คุณต้องการโหวต..."
+                class="w-full px-4 py-3 rounded-xl border-2 border-sky-200 bg-sky-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 text-sm sm:text-base"
+              />
+            </div>`;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+            <span class="inline-block text-[10px] font-semibold bg-sky-100 text-sky-700 px-2.5 py-0.5 rounded-full mb-1.5">${escapeHtml(topic.group)}</span>
+            <h3 class="text-base sm:text-lg font-bold text-[#0b1d51] flex items-center gap-2">
+              <span class="text-sky-600">${idx + 1}.</span>
+              <span>${escapeHtml(topic.title)}</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(topic.subtitle)}</p>
+            ${inputHtml}
+          </div>
+        `;
+      }).join('');
     }
 
     // Load custom logo if set by admin
@@ -271,9 +349,64 @@
       }
     });
 
+    document.getElementById('allInOneVoteForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (hasVotedAll()) {
+        showThankYou(null, true);
+        return;
+      }
+
+      const entries = [];
+      topics.forEach(topic => {
+        if (topic.type === 'choice') {
+          const checked = this.querySelector(`input[name="all_${CSS.escape(topic.id)}"]:checked`);
+          if (checked && checked.value) {
+            entries.push({ topicId: topic.id, name: checked.value });
+          }
+        } else {
+          const input = this.querySelector(`input[name="all_${CSS.escape(topic.id)}"]`);
+          const val = normalizeName(input ? input.value : '');
+          if (val) {
+            entries.push({ topicId: topic.id, name: val });
+          }
+        }
+      });
+
+      if (entries.length === 0) {
+        showToast('กรุณาตอบอย่างน้อย 1 หัวข้อก่อนส่งโหวตครับ');
+        return;
+      }
+
+      const btn = document.getElementById('submitAllBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่งคะแนน...';
+
+      try {
+        await submitVotesBatch(entries);
+        markVotedAll();
+        entries.forEach(item => markTopicVoted(item.topicId));
+        showThankYou(null, false);
+      } catch (err) {
+        console.error(err);
+        showToast('ส่งคะแนนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
+
     // Init
     (async function init() {
       topics = await fetchTopics();
+      if (viewMode === 'all') {
+        if (hasVotedAll()) {
+          showThankYou(null, true);
+        } else {
+          renderAllInOneForm(topics);
+        }
+        return;
+      }
       currentTopic = topics.find(t => t.id === topicId) || null;
       if (currentTopic) {
         if (hasVotedTopic(currentTopic.id)) {

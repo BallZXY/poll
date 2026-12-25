@@ -365,8 +365,29 @@
       }
       const baseUrl = input.value.trim();
       const grid = document.getElementById('qrGrid');
+      const allModeUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}mode=all`;
 
-      grid.innerHTML = topics.map((topic, idx) => {
+      const allModeCard = `
+        <div class="qr-card col-span-full bg-gradient-to-br from-sky-50 to-white rounded-2xl p-5 shadow-sm border-2 border-sky-300 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <div id="qr-box-ALL_MODE" class="p-3 bg-white rounded-xl border border-sky-200 shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <span class="inline-block text-[11px] font-semibold bg-[#0b1d51] text-white px-3 py-0.5 rounded-full mb-2">โหมดสแกนครั้งเดียว</span>
+            <h3 class="font-bold text-[#0b1d51] text-lg mb-1">QR Code รวมทุกข้อ (เห็นทุกคำถามในหน้าเดียว)</h3>
+            <p class="text-xs text-slate-600 mb-2">ผู้สแกนจะเห็นทุกหัวข้อพร้อมกัน และส่งคะแนนโหวตได้เพียง 1 ครั้งเท่านั้น</p>
+            <p class="text-[11px] text-slate-400 break-all mb-3">${escapeHtml(allModeUrl)}</p>
+            <div class="no-print flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button onclick="downloadQR('ALL_MODE', 'รวมทุกข้อ')" class="text-xs bg-[#0b1d51] hover:bg-sky-800 text-white px-4 py-2 rounded-lg font-medium transition">
+                <i class="fa-solid fa-download mr-1"></i> โหลด PNG (รวมทุกข้อ)
+              </button>
+              <a href="${escapeHtml(allModeUrl)}" target="_blank" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 px-4 py-2 rounded-lg font-medium transition">
+                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> เปิดหน้าโหวต
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const topicCards = topics.map((topic, idx) => {
         const targetUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}topic=${encodeURIComponent(topic.id)}`;
         return `
           <div class="qr-card bg-white rounded-2xl p-5 shadow-sm border border-sky-100 flex flex-col items-center text-center">
@@ -386,6 +407,19 @@
           </div>
         `;
       }).join('');
+
+      grid.innerHTML = allModeCard + topicCards;
+
+      const allBox = document.getElementById('qr-box-ALL_MODE');
+      allBox.innerHTML = '';
+      new QRCode(allBox, {
+        text: allModeUrl,
+        width: 170,
+        height: 170,
+        colorDark: '#0b1d51',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
 
       topics.forEach(topic => {
         const targetUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}topic=${encodeURIComponent(topic.id)}`;
@@ -416,10 +450,7 @@
               <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${t.type === 'choice' ? 'ติ๊กเลือก (' + t.options.length + ' ชื่อ)' : 'พิมพ์ชื่อ'}</span>
             </div>
           </div>
-          ${t.isCustom
-            ? `<button onclick="handleDeleteTopic('${t.id}', '${escapeHtml(t.title)}')" class="text-xs text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition shrink-0"><i class="fa-solid fa-trash-can mr-1"></i>ลบ</button>`
-            : `<span class="text-[11px] text-slate-400 shrink-0">หัวข้อหลัก</span>`
-          }
+          <button onclick="handleDeleteTopic('${t.id}')" class="text-xs text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition shrink-0"><i class="fa-solid fa-trash-can mr-1"></i>ลบ</button>
         </div>
       `).join('');
     }
@@ -448,15 +479,17 @@
       }
     });
 
-    async function handleDeleteTopic(id, title) {
-      if (!confirm(`ต้องการลบคำถาม "${title}" ใช่หรือไม่?`)) return;
+    async function handleDeleteTopic(id) {
+      const topic = topics.find(t => t.id === id);
+      if (!topic) return;
+      if (!confirm(`ต้องการลบคำถาม "${topic.title}" ใช่หรือไม่?`)) return;
       try {
-        await deleteTopic(id);
+        await deleteTopic(topic);
         await renderManageTopics();
         showToast('ลบคำถามเรียบร้อยแล้ว');
       } catch (err) {
         console.error(err);
-        showToast('ลบคำถามไม่สำเร็จ');
+        showToast('ลบคำถามไม่สำเร็จ (กรุณาเช็กตาราง poll_topics ใน Supabase)');
       }
     }
 

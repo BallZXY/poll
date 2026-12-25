@@ -114,6 +114,19 @@ window.POLL_UTILS = {
     if (error) throw error;
     return true;
   },
+  async submitVotesBatch(entries) {
+    const rows = (entries || [])
+      .map(e => ({
+        topic_id: e.topicId,
+        candidate_name: window.POLL_UTILS.normalizeName(e.name)
+      }))
+      .filter(r => r.topic_id && r.candidate_name);
+    if (rows.length === 0) throw new Error('กรุณาตอบอย่างน้อย 1 หัวข้อ');
+    const sb = window.POLL_UTILS.getSupabase();
+    const { error } = await sb.from('poll_votes').insert(rows);
+    if (error) throw error;
+    return true;
+  },
   async fetchAggregatedVotes() {
     const sb = window.POLL_UTILS.getSupabase();
     const allRows = [];
@@ -169,22 +182,29 @@ window.POLL_UTILS = {
         .order('created_at', { ascending: true });
       if (error) throw error;
 
-      const dbTopics = (data || []).map(row => ({
-        id: row.id,
-        group: row.group_name || 'คำถามเพิ่มเติม',
-        title: row.title,
-        subtitle: row.subtitle || '',
-        type: row.type === 'choice' ? 'choice' : 'text',
-        icon: row.icon || 'fa-star',
-        options: Array.isArray(row.options) ? row.options : [],
-        sort_order: row.sort_order ?? 100,
-        isCustom: !window.POLL_CONFIG.TOPICS.some(t => t.id === row.id)
-      }));
+      const dbRows = data || [];
+      const hiddenIds = new Set(dbRows.filter(r => r.is_active === false).map(r => r.id));
 
-      // Merge: default topics + any new/custom topics from DB (DB overrides same id)
+      const dbTopics = dbRows
+        .filter(row => row.is_active !== false)
+        .map(row => ({
+          id: row.id,
+          group: row.group_name || 'คำถามเพิ่มเติม',
+          title: row.title,
+          subtitle: row.subtitle || '',
+          type: row.type === 'choice' ? 'choice' : 'text',
+          icon: row.icon || 'fa-star',
+          options: Array.isArray(row.options) ? row.options : [],
+          sort_order: row.sort_order ?? 100,
+          isCustom: !window.POLL_CONFIG.TOPICS.some(t => t.id === row.id)
+        }));
+
+      // Merge: default topics + any new/custom topics from DB (DB overrides same id, hiddenIds removed)
       const byId = new Map();
       window.POLL_CONFIG.TOPICS.forEach((t, idx) => {
-        byId.set(t.id, { ...t, sort_order: idx + 1, isCustom: false });
+        if (!hiddenIds.has(t.id)) {
+          byId.set(t.id, { ...t, sort_order: idx + 1, isCustom: false });
+        }
       });
       dbTopics.forEach(t => {
         byId.set(t.id, t);
@@ -229,13 +249,30 @@ window.POLL_UTILS = {
     if (error) throw error;
     return data;
   },
-  async deleteTopic(topicId) {
+  async deleteTopic(topic) {
     const sb = window.POLL_UTILS.getSupabase();
-    const { error } = await sb
-      .from('poll_topics')
-      .delete()
-      .eq('id', topicId);
-    if (error) throw error;
+    if (topic.isCustom) {
+      const { error } = await sb
+        .from('poll_topics')
+        .delete()
+        .eq('id', topic.id);
+      if (error) throw error;
+    } else {
+      const { error } = await sb
+        .from('poll_topics')
+        .upsert([{
+          id: topic.id,
+          group_name: topic.group || 'หัวข้อหลัก',
+          title: topic.title,
+          subtitle: topic.subtitle || '',
+          type: topic.type === 'choice' ? 'choice' : 'text',
+          options: Array.isArray(topic.options) ? topic.options : [],
+          icon: topic.icon || 'fa-star',
+          sort_order: topic.sort_order ?? 1,
+          is_active: false
+        }], { onConflict: 'id' });
+      if (error) throw error;
+    }
     return true;
   }
 };
