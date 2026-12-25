@@ -94,7 +94,10 @@
         <i class="fa-solid fa-ranking-star"></i> สรุปผลโหวต
       </button>
       <button onclick="switchTab('qr')" id="tab-qr" class="tab-inactive px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition">
-        <i class="fa-solid fa-qrcode"></i> QR Code ทั้ง 8 หัวข้อ
+        <i class="fa-solid fa-qrcode"></i> QR Code ทั้งหมด
+      </button>
+      <button onclick="switchTab('manage')" id="tab-manage" class="tab-inactive px-5 py-2.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition">
+        <i class="fa-solid fa-circle-plus"></i> จัดการคำถาม
       </button>
     </div>
 
@@ -156,6 +159,65 @@
 
       <div id="qrGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
+
+    <!-- SECTION 3: MANAGE TOPICS -->
+    <section id="section-manage" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-sky-100 space-y-4">
+        <div>
+          <h2 class="text-lg font-semibold text-[#0b1d51]">
+            <i class="fa-solid fa-circle-plus text-sky-600 mr-1.5"></i>เพิ่มคำถาม / หัวข้อโหวตใหม่
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">คำถามที่เพิ่มจะสร้าง QR Code ให้สแกนโหวตได้ทันที และแสดงผลในหน้าสรุปคะแนน</p>
+        </div>
+
+        <form id="addTopicForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">ชื่อคำถาม / หัวข้อ *</label>
+              <input type="text" id="newTopicTitle" required placeholder="เช่น ใครมาเช้าที่สุด, ดาวเด่นประจำปี..." class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">หมวดหมู่</label>
+              <select id="newTopicGroup" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-400">
+                <option value="คำถามเพิ่มเติม">คำถามเพิ่มเติม</option>
+                <option value="ดาวของแต่ละแผนก">ดาวของแต่ละแผนก</option>
+                <option value="ดาวประจำบริษัท">ดาวประจำบริษัท</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1.5">รูปแบบการตอบ</label>
+            <div class="flex flex-wrap gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer bg-sky-50/70 px-4 py-2 rounded-xl border border-sky-200 text-sm">
+                <input type="radio" name="newTopicType" value="text" checked onchange="toggleOptionsInput()" class="accent-sky-600" />
+                <span>พิมพ์ชื่อโหวต (รวมคะแนนชื่อที่เยอะสุด)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer bg-sky-50/70 px-4 py-2 rounded-xl border border-sky-200 text-sm">
+                <input type="radio" name="newTopicType" value="choice" onchange="toggleOptionsInput()" class="accent-sky-600" />
+                <span>ติ๊กเลือกจากรายชื่อที่กำหนด</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="newTopicOptionsWrap" class="hidden">
+            <label class="block text-xs font-medium text-slate-700 mb-1">รายชื่อตัวเลือก (พิมพ์ 1 ชื่อต่อ 1 บรรทัด)</label>
+            <textarea id="newTopicOptions" rows="4" placeholder="พี่เอ&#10;พี่บี&#10;พี่ซี" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" id="addTopicBtn" class="bg-[#0b1d51] hover:bg-sky-800 disabled:opacity-60 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> เพิ่มคำถาม
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-sky-100">
+        <h3 class="text-base font-semibold text-[#0b1d51] mb-3">รายการคำถามทั้งหมด (<span id="topicsCountBadge">0</span>)</h3>
+        <div id="manageTopicsList" class="space-y-2.5"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="text-center py-6 text-xs text-slate-400">
@@ -165,9 +227,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script>
-    const { TOPICS, STORAGE_KEYS } = window.POLL_CONFIG;
-    const { escapeHtml, fetchAggregatedVotes, clearAllVotes, getSupabase } = window.POLL_UTILS;
+    const { STORAGE_KEYS } = window.POLL_CONFIG;
+    const { escapeHtml, fetchAggregatedVotes, clearAllVotes, fetchTopics, createTopic, deleteTopic, getSupabase } = window.POLL_UTILS;
     let latestVotes = {};
+    let topics = [];
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -177,7 +240,7 @@
     }
 
     function switchTab(tab) {
-      ['results', 'qr'].forEach(t => {
+      ['results', 'qr', 'manage'].forEach(t => {
         document.getElementById('section-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('tab-' + t);
         btn.className = (t === tab ? 'tab-active' : 'tab-inactive') +
@@ -185,13 +248,19 @@
       });
       if (tab === 'results') renderResults();
       if (tab === 'qr') renderQRCodes();
+      if (tab === 'manage') renderManageTopics();
+    }
+
+    function toggleOptionsInput() {
+      const type = document.querySelector('input[name="newTopicType"]:checked')?.value;
+      document.getElementById('newTopicOptionsWrap').classList.toggle('hidden', type !== 'choice');
     }
 
     async function renderResults() {
       const container = document.getElementById('resultsContainer');
       const totalBadge = document.getElementById('totalVotesBadge');
       try {
-        latestVotes = await fetchAggregatedVotes();
+        [topics, latestVotes] = await Promise.all([fetchTopics(), fetchAggregatedVotes()]);
       } catch (err) {
         console.error(err);
         totalBadge.textContent = 'โหลดข้อมูลไม่สำเร็จ';
@@ -201,15 +270,15 @@
 
       const votes = latestVotes;
       let grandTotal = 0;
-      TOPICS.forEach(t => {
+      topics.forEach(t => {
         const tv = votes[t.id] || {};
         grandTotal += Object.values(tv).reduce((s, v) => s + v, 0);
       });
       totalBadge.textContent = `รวม ${grandTotal} โหวต`;
 
-      const groups = ['ดาวของแต่ละแผนก', 'ดาวประจำบริษัท'];
+      const groups = [...new Set(topics.map(t => t.group))];
       container.innerHTML = groups.map(groupName => {
-        const groupTopics = TOPICS.filter(t => t.group === groupName);
+        const groupTopics = topics.filter(t => t.group === groupName);
         const cardsHtml = groupTopics.map(topic => {
           const topicVotes = votes[topic.id] || {};
           let entries = [];
@@ -288,7 +357,8 @@
       return url.toString();
     }
 
-    function renderQRCodes() {
+    async function renderQRCodes() {
+      if (topics.length === 0) topics = await fetchTopics();
       const input = document.getElementById('baseUrlInput');
       if (!input.value.trim()) {
         input.value = getDefaultBaseUrl();
@@ -296,7 +366,7 @@
       const baseUrl = input.value.trim();
       const grid = document.getElementById('qrGrid');
 
-      grid.innerHTML = TOPICS.map((topic, idx) => {
+      grid.innerHTML = topics.map((topic, idx) => {
         const targetUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}topic=${encodeURIComponent(topic.id)}`;
         return `
           <div class="qr-card bg-white rounded-2xl p-5 shadow-sm border border-sky-100 flex flex-col items-center text-center">
@@ -317,7 +387,7 @@
         `;
       }).join('');
 
-      TOPICS.forEach(topic => {
+      topics.forEach(topic => {
         const targetUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}topic=${encodeURIComponent(topic.id)}`;
         const box = document.getElementById(`qr-box-${topic.id}`);
         box.innerHTML = '';
@@ -330,6 +400,64 @@
           correctLevel: QRCode.CorrectLevel.M
         });
       });
+    }
+
+    async function renderManageTopics() {
+      topics = await fetchTopics();
+      document.getElementById('topicsCountBadge').textContent = topics.length;
+      const list = document.getElementById('manageTopicsList');
+      list.innerHTML = topics.map((t, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-sky-50/50 px-4 py-3 rounded-xl border border-sky-100">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-semibold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-semibold text-[#0b1d51] text-sm">${escapeHtml(t.title)}</span>
+              <span class="text-[10px] bg-white text-sky-700 border border-sky-200 px-2 py-0.5 rounded-full">${escapeHtml(t.group)}</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${t.type === 'choice' ? 'ติ๊กเลือก (' + t.options.length + ' ชื่อ)' : 'พิมพ์ชื่อ'}</span>
+            </div>
+          </div>
+          ${t.isCustom
+            ? `<button onclick="handleDeleteTopic('${t.id}', '${escapeHtml(t.title)}')" class="text-xs text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition shrink-0"><i class="fa-solid fa-trash-can mr-1"></i>ลบ</button>`
+            : `<span class="text-[11px] text-slate-400 shrink-0">หัวข้อหลัก</span>`
+          }
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('addTopicForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTopicTitle').value;
+      const group = document.getElementById('newTopicGroup').value;
+      const type = document.querySelector('input[name="newTopicType"]:checked')?.value || 'text';
+      const rawOptions = document.getElementById('newTopicOptions').value;
+      const options = rawOptions.split(/\r?\n|,/).map(s => s.trim()).filter(Boolean);
+
+      const btn = document.getElementById('addTopicBtn');
+      btn.disabled = true;
+      try {
+        await createTopic({ title, group, type, options });
+        this.reset();
+        toggleOptionsInput();
+        await renderManageTopics();
+        showToast('เพิ่มคำถามใหม่เรียบร้อยแล้ว! สามารถดู QR Code ได้ที่แท็บ QR Code');
+      } catch (err) {
+        console.error(err);
+        showToast(err?.message || 'เพิ่มคำถามไม่สำเร็จ (กรุณาเช็กตาราง poll_topics ใน Supabase)');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function handleDeleteTopic(id, title) {
+      if (!confirm(`ต้องการลบคำถาม "${title}" ใช่หรือไม่?`)) return;
+      try {
+        await deleteTopic(id);
+        await renderManageTopics();
+        showToast('ลบคำถามเรียบร้อยแล้ว');
+      } catch (err) {
+        console.error(err);
+        showToast('ลบคำถามไม่สำเร็จ');
+      }
     }
 
     function downloadQR(topicId, title) {
@@ -357,9 +485,9 @@
     }
 
     async function exportResultsCSV() {
-      const votes = await fetchAggregatedVotes();
+      const [currentTopics, votes] = await Promise.all([fetchTopics(), fetchAggregatedVotes()]);
       let csv = '\uFEFFกลุ่ม,หัวข้อ,อันดับ,ชื่อ,จำนวนโหวต\n';
-      TOPICS.forEach(topic => {
+      currentTopics.forEach(topic => {
         const topicVotes = votes[topic.id] || {};
         let entries = [];
         if (topic.type === 'choice') {

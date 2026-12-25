@@ -158,5 +158,84 @@ window.POLL_UTILS = {
       .not('id', 'is', null);
     if (error) throw error;
     return true;
+  },
+  async fetchTopics() {
+    const sb = window.POLL_UTILS.getSupabase();
+    try {
+      const { data, error } = await sb
+        .from('poll_topics')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: true });
+      if (error) throw error;
+
+      const dbTopics = (data || []).map(row => ({
+        id: row.id,
+        group: row.group_name || 'คำถามเพิ่มเติม',
+        title: row.title,
+        subtitle: row.subtitle || '',
+        type: row.type === 'choice' ? 'choice' : 'text',
+        icon: row.icon || 'fa-star',
+        options: Array.isArray(row.options) ? row.options : [],
+        sort_order: row.sort_order ?? 100,
+        isCustom: !window.POLL_CONFIG.TOPICS.some(t => t.id === row.id)
+      }));
+
+      // Merge: default topics + any new/custom topics from DB (DB overrides same id)
+      const byId = new Map();
+      window.POLL_CONFIG.TOPICS.forEach((t, idx) => {
+        byId.set(t.id, { ...t, sort_order: idx + 1, isCustom: false });
+      });
+      dbTopics.forEach(t => {
+        byId.set(t.id, t);
+      });
+      return Array.from(byId.values()).sort((a, b) => (a.sort_order ?? 100) - (b.sort_order ?? 100));
+    } catch (err) {
+      console.warn('Fallback to default TOPICS:', err?.message || err);
+      return window.POLL_CONFIG.TOPICS.map((t, idx) => ({ ...t, sort_order: idx + 1, isCustom: false }));
+    }
+  },
+  async createTopic({ title, group, type, options }) {
+    const sb = window.POLL_UTILS.getSupabase();
+    const cleanTitle = window.POLL_UTILS.normalizeName(title);
+    if (!cleanTitle) throw new Error('กรุณาระบุชื่อคำถาม');
+    const cleanGroup = window.POLL_UTILS.normalizeName(group) || 'คำถามเพิ่มเติม';
+    const cleanType = type === 'choice' ? 'choice' : 'text';
+    const cleanOptions = cleanType === 'choice'
+      ? (options || []).map(o => window.POLL_UTILS.normalizeName(o)).filter(Boolean)
+      : [];
+    if (cleanType === 'choice' && cleanOptions.length === 0) {
+      throw new Error('กรุณาระบุตัวเลือกอย่างน้อย 1 ชื่อ');
+    }
+    const id = 'q_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    const subtitle = cleanType === 'choice'
+      ? 'เลือกคนที่คุณต้องการโหวต'
+      : 'พิมพ์ชื่อคนที่คุณต้องการโหวต (เก็บผลจากชื่อที่ได้คะแนนเยอะที่สุด)';
+
+    const { data, error } = await sb
+      .from('poll_topics')
+      .insert([{
+        id,
+        group_name: cleanGroup,
+        title: cleanTitle,
+        subtitle,
+        type: cleanType,
+        options: cleanOptions,
+        icon: cleanType === 'choice' ? 'fa-list-check' : 'fa-pen-nib',
+        sort_order: 100
+      }])
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  },
+  async deleteTopic(topicId) {
+    const sb = window.POLL_UTILS.getSupabase();
+    const { error } = await sb
+      .from('poll_topics')
+      .delete()
+      .eq('id', topicId);
+    if (error) throw error;
+    return true;
   }
 };

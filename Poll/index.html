@@ -112,11 +112,12 @@
   <script src="config.js"></script>
   <script>
     const { TOPICS, STORAGE_KEYS } = window.POLL_CONFIG;
-    const { escapeHtml, normalizeName, submitVote } = window.POLL_UTILS;
+    const { escapeHtml, normalizeName, submitVote, fetchTopics } = window.POLL_UTILS;
 
     const params = new URLSearchParams(window.location.search);
     const topicId = params.get('topic');
-    const currentTopic = TOPICS.find(t => t.id === topicId);
+    let topics = [];
+    let currentTopic = null;
     const VOTED_TOPICS_KEY = 'tms_voted_topics_2569';
 
     function getVotedTopics() {
@@ -208,10 +209,10 @@
       }
     }
 
-    function renderTopicPicker() {
+    function renderTopicPicker(listItems) {
       document.getElementById('allTopicsSection').classList.remove('hidden');
       const list = document.getElementById('topicPickerList');
-      list.innerHTML = TOPICS.map((t, i) => `
+      list.innerHTML = listItems.map((t, i) => `
         <a href="?topic=${encodeURIComponent(t.id)}" class="flex items-center justify-between bg-white hover:bg-sky-50/70 p-4 rounded-2xl border border-sky-100 shadow-sm transition group">
           <div class="flex items-center gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0">
@@ -271,15 +272,19 @@
     });
 
     // Init
-    if (currentTopic) {
-      if (hasVotedTopic(currentTopic.id)) {
-        showThankYou(currentTopic, true);
+    (async function init() {
+      topics = await fetchTopics();
+      currentTopic = topics.find(t => t.id === topicId) || null;
+      if (currentTopic) {
+        if (hasVotedTopic(currentTopic.id)) {
+          showThankYou(currentTopic, true);
+        } else {
+          renderSingleTopic(currentTopic);
+        }
       } else {
-        renderSingleTopic(currentTopic);
+        renderTopicPicker(topics);
       }
-    } else {
-      renderTopicPicker();
-    }
+    })();
   </script>
 </body>
 </html>
