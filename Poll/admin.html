@@ -224,6 +224,14 @@
     กลุ่มบริษัท ไทย เมโทรโลยี (TMS / TMC / TMG) © 2569 • หน้าแอดมิน
   </footer>
 
+  <!-- Full Screen QR Modal -->
+  <div id="qrFullscreenModal" class="hidden fixed inset-0 z-50 bg-white flex items-center justify-center p-6">
+    <button onclick="closeQRFullscreen()" class="fixed top-5 right-5 w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xl transition shadow-sm" title="ปิด (ESC)">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div id="qrFullscreenBox" class="p-4 bg-white rounded-2xl"></div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script>
@@ -376,6 +384,9 @@
             <p class="text-xs text-slate-600 mb-2">ผู้สแกนจะเห็นทุกหัวข้อพร้อมกัน และส่งคะแนนโหวตได้เพียง 1 ครั้งเท่านั้น</p>
             <p class="text-[11px] text-slate-400 break-all mb-3">${escapeHtml(allModeUrl)}</p>
             <div class="no-print flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button onclick="openQRFullscreen('${escapeHtml(allModeUrl)}')" class="text-xs bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium transition">
+                <i class="fa-solid fa-expand mr-1"></i> Full Screen
+              </button>
               <button onclick="downloadQR('ALL_MODE', 'รวมทุกข้อ')" class="text-xs bg-[#0b1d51] hover:bg-sky-800 text-white px-4 py-2 rounded-lg font-medium transition">
                 <i class="fa-solid fa-download mr-1"></i> โหลด PNG (รวมทุกข้อ)
               </button>
@@ -397,6 +408,9 @@
             <div id="qr-box-${topic.id}" class="p-3 bg-white rounded-xl border border-sky-100 mb-3"></div>
             <p class="text-[10px] text-slate-400 break-all mb-3 px-2">${escapeHtml(targetUrl)}</p>
             <div class="no-print flex items-center gap-2 mt-auto w-full">
+              <button onclick="openQRFullscreen('${escapeHtml(targetUrl)}')" class="text-xs bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg font-medium transition" title="แสดง QR เต็มจอ">
+                <i class="fa-solid fa-expand"></i>
+              </button>
               <button onclick="downloadQR('${topic.id}', '${escapeHtml(topic.title)}')" class="flex-1 text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 py-2 rounded-lg font-medium transition">
                 <i class="fa-solid fa-download mr-1"></i> โหลด PNG
               </button>
@@ -492,6 +506,48 @@
         showToast('ลบคำถามไม่สำเร็จ (กรุณาเช็กตาราง poll_topics ใน Supabase)');
       }
     }
+
+    function openQRFullscreen(targetUrl) {
+      const modal = document.getElementById('qrFullscreenModal');
+      const box = document.getElementById('qrFullscreenBox');
+      const size = Math.min(Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.78), 560);
+      box.innerHTML = '';
+      new QRCode(box, {
+        text: targetUrl,
+        width: size,
+        height: size,
+        colorDark: '#0b1d51',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      modal.classList.remove('hidden');
+      if (modal.requestFullscreen) {
+        modal.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function closeQRFullscreen() {
+      const modal = document.getElementById('qrFullscreenModal');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      modal.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('qrFullscreenModal');
+        if (!modal.classList.contains('hidden')) {
+          closeQRFullscreen();
+        }
+      }
+    });
+
+    document.addEventListener('fullscreenchange', function() {
+      if (!document.fullscreenElement) {
+        document.getElementById('qrFullscreenModal').classList.add('hidden');
+      }
+    });
 
     function downloadQR(topicId, title) {
       const box = document.getElementById(`qr-box-${topicId}`);
